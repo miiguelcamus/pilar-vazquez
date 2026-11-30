@@ -423,3 +423,8 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
  .h-mini{width:42%}
  .lk-g{grid-auto-rows:auto}
 }
+.lk-g{grid-auto-rows:60px;gap:14px}
+.lk-h{margin-bottom:28px}
+.marco img{aspect-ratio:1/1}
+.cs-t>p{margin-bottom:18px}
+@media (max-width:560px){.lk-g{grid-auto-rows:auto}}
