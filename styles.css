@@ -386,3 +386,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
  .mx svg{width:30px;height:120px}
  .h-cuadro{top:84px;left:16px;right:16px}
 }
+/* etiquetas de los mechones legibles sobre la foto */
+.mx span{background:rgba(22,34,29,.78);color:#FFFCF8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.mx:hover span{background:rgba(22,34,29,.92)}
