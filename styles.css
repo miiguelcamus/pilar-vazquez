@@ -389,3 +389,37 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 /* etiquetas de los mechones legibles sobre la foto */
 .mx span{background:rgba(22,34,29,.78);color:#FFFCF8;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .mx:hover span{background:rgba(22,34,29,.92)}
+/* portada v3: sin muestrario, fotos en capas */
+.anilla{display:none}
+.h-der{min-height:520px}
+.h-cuadro{top:0;left:18%;right:0;bottom:0}
+.h-mini{position:absolute;z-index:3;left:0;bottom:-26px;width:38%;margin:0;transform:rotate(-4deg)}
+.h-mini::before{content:"";position:absolute;inset:-10px;border-radius:10px;background:rgba(255,252,248,.08);box-shadow:inset 0 0 0 1px rgba(201,164,100,.55)}
+.h-mini img{position:relative;display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.85)}
+.h-cuadro .h-tono{left:auto;right:18px}
+/* apartados más compactos */
+.hero{padding:104px 0 56px}
+.cs{padding:52px 0}
+.cs-i{padding:12px 6px}
+.look{padding:52px 0 60px}
+.lk-g{grid-auto-rows:72px}
+.opis{padding:48px 0}
+.sal{min-height:420px}
+.ph{padding:112px 0 42px}
+.bq{padding:44px 0}
+.visita{padding:6px 0 48px}
+.pie{padding:44px 0 22px}
+@media (max-width:900px){
+ .hero{padding:100px 0 60px}
+ .h-der{min-height:440px}
+ .h-cuadro{top:0;left:14%;right:0}
+ .cs,.look,.opis{padding:40px 0}
+ .bq{padding:34px 0}
+ .ph{padding:100px 0 34px}
+}
+@media (max-width:560px){
+ .h-der{min-height:380px}
+ .h-cuadro{top:0;left:16%;right:0}
+ .h-mini{width:42%}
+ .lk-g{grid-auto-rows:auto}
+}
