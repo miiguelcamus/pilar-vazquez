@@ -19,19 +19,29 @@ function estado(){var n=new Date(),d=dia(n),m=n.getHours()*60+n.getMinutes(),tr=
 $$("[data-estado]").forEach(function(el){var e=estado();el.classList.toggle("ab",e.ab);el.querySelector("span").textContent=e.txt;});
 $$(".hor li").forEach(function(li){if(+li.dataset.d===dia(new Date()))li.classList.add("hoy");});
 
-/* carta de color: cada mechón enseña un trabajo real */
-var esp=$("[data-espejo]"),et=$("[data-esp-et]");
-$$(".cc").forEach(function(b){
-  var pre=new Image();pre.src=b.dataset.f;
-  b.addEventListener("click",function(){
-    $$(".cc").forEach(function(x){x.setAttribute("aria-pressed","false");});b.setAttribute("aria-pressed","true");
-    esp.classList.add("fuera");
-    setTimeout(function(){esp.src=b.dataset.f;esp.alt="Trabajo de color del salón: "+b.textContent.trim();et.textContent=b.textContent.trim();esp.classList.remove("fuera");},red?0:260);
-  });
-});
+/* muestrario: cada mechón enseña un trabajo real a pantalla completa */
+var bg=$("[data-bg]"),bg2=$("[data-bg2]"),tono=$("[data-tono]");
+if(bg){var cur=bg,otro=bg2;
+  $$(".mx").forEach(function(b){var pre=new Image();pre.src=b.dataset.f;
+    b.addEventListener("click",function(){if(b.getAttribute("aria-pressed")==="true")return;
+      $$(".mx").forEach(function(x){x.setAttribute("aria-pressed","false");});b.setAttribute("aria-pressed","true");
+      otro.src=b.dataset.f;otro.alt="Trabajo real del salón: "+b.dataset.d;otro.removeAttribute("aria-hidden");cur.setAttribute("aria-hidden","true");
+      otro.style.opacity=1;otro.classList.add("ent");cur.style.opacity=0;cur.classList.remove("ent");
+      var t=cur;cur=otro;otro=t;tono.textContent=b.dataset.d;});});}
+/* carta de servicios: la foto cambia con cada servicio */
+var csi=$("[data-cs]");
+if(csi)$$(".cs-i").forEach(function(a){var pre=new Image();pre.src=a.dataset.img;
+  var ver=function(){if(a.classList.contains("on"))return;$$(".cs-i").forEach(function(x){x.classList.remove("on");});a.classList.add("on");
+    csi.classList.add("fuera");setTimeout(function(){csi.src=a.dataset.img;csi.classList.remove("fuera");},red?0:220);};
+  a.addEventListener("mouseenter",ver);a.addEventListener("focus",ver);});
+/* profundidad al bajar (solo pantallas grandes) */
+var par=$$("[data-par]");
+if(par.length&&!red&&innerWidth>900){var base=par.map(function(e){var t=getComputedStyle(e).transform;return t==="none"?"":t;}),tk=false;
+  var mueve=function(){var vh=innerHeight;par.forEach(function(e,i){var r=e.getBoundingClientRect(),c=r.top+r.height/2-vh/2;e.style.transform=base[i]+" translate3d(0,"+(-c*+e.dataset.par).toFixed(1)+"px,0)";});tk=false;};
+  addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(mueve);}},{passive:true});mueve();}
 
 /* aparición suave */
-var rv=$$(".sec-h,.sv,.op,.bq-t,.bf,.be,.sa-t,.cb-g");
+var rv=$$(".cs-t,.lk-h,.op,.bq-t,.be,.sa-t,.sal-t");
 if(!red&&"IntersectionObserver" in window){rv.forEach(function(e){e.classList.add("rv");});
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{rootMargin:"0px 0px -6% 0px"});
   rv.forEach(function(e){io.observe(e);});}
