@@ -428,3 +428,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .marco img{aspect-ratio:1/1}
 .cs-t>p{margin-bottom:18px}
 @media (max-width:560px){.lk-g{grid-auto-rows:auto}}
+.sal-c{padding:44px 0}
+.sal{min-height:0}
+.hor-m li{padding:6px 0}
