@@ -354,3 +354,35 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
  .vi-m,.vi-m iframe{min-height:240px}
  .ph-col{height:200px}
 }
+
+/* ---------- portada v2: cuadro enmarcado bajo el muestrario */
+.hero{display:block;min-height:0;padding:118px 0 70px}
+.h-glow{position:absolute;inset:0;background:radial-gradient(45% 60% at 78% 40%,rgba(230,181,181,.22),transparent 70%),radial-gradient(35% 50% at 8% 90%,rgba(143,168,151,.22),transparent 70%),radial-gradient(30% 40% at 55% 0%,rgba(201,164,100,.18),transparent 70%)}
+.h-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px;align-items:center}
+.h-c{position:relative;z-index:2}
+.nota{position:relative;right:auto;bottom:auto;display:inline-grid;margin-top:28px;transform:rotate(-2deg)}
+.h-der{position:relative;min-height:600px}
+.anilla{position:absolute;top:0;left:2%;right:2%;width:auto;z-index:3}
+.mx svg{width:54px;height:200px}
+.h-cuadro{position:absolute;left:12%;right:0;top:120px;bottom:0;margin:0}
+.h-cuadro::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--oro)}
+.h-cuadro::after{content:"";position:absolute;inset:20px -20px -20px 20px;border-radius:8px;background:linear-gradient(150deg,rgba(230,181,181,.55),rgba(143,168,151,.45));z-index:-1}
+.h-cuadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 50px 90px -40px rgba(0,0,0,.9);transition:opacity .8s var(--ease),transform 1.6s var(--ease)}
+.h-cuadro img[data-bg2]{opacity:0}
+.h-cuadro img.ent{transform:scale(1.02)}
+.h-cuadro .h-tono{position:absolute;z-index:2;left:18px;bottom:18px;margin:0;padding:10px 16px;border:0;border-radius:12px;background:rgba(22,34,29,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.h-cuadro .h-tono span{font-size:12px}
+.h-cuadro .h-tono b{font-size:21px}
+@media (max-width:900px){
+ .hero{padding:104px 0 50px}
+ .h-g{grid-template-columns:minmax(0,1fr);gap:30px}
+ .h-der{min-height:470px}
+ .anilla{left:0;right:0;top:0}
+ .h-cuadro{left:6%;right:6%;top:96px}
+ .mx svg{width:36px;height:140px}
+}
+@media (max-width:560px){
+ .h-der{min-height:420px}
+ .mx svg{width:30px;height:120px}
+ .h-cuadro{top:84px;left:16px;right:16px}
+}

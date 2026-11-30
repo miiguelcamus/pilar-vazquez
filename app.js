@@ -25,7 +25,7 @@ if(bg){var cur=bg,otro=bg2;
   $$(".mx").forEach(function(b){var pre=new Image();pre.src=b.dataset.f;
     b.addEventListener("click",function(){if(b.getAttribute("aria-pressed")==="true")return;
       $$(".mx").forEach(function(x){x.setAttribute("aria-pressed","false");});b.setAttribute("aria-pressed","true");
-      otro.src=b.dataset.f;otro.alt="Trabajo real del salón: "+b.dataset.d;otro.removeAttribute("aria-hidden");cur.setAttribute("aria-hidden","true");
+      otro.src=b.dataset.f;otro.style.objectPosition=b.dataset.p||"50% 50%";otro.alt="Trabajo real del salón: "+b.dataset.d;otro.removeAttribute("aria-hidden");cur.setAttribute("aria-hidden","true");
       otro.style.opacity=1;otro.classList.add("ent");cur.style.opacity=0;cur.classList.remove("ent");
       var t=cur;cur=otro;otro=t;tono.textContent=b.dataset.d;});});}
 /* carta de servicios: la foto cambia con cada servicio */
