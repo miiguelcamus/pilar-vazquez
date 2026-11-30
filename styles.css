@@ -431,3 +431,6 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .sal-c{padding:44px 0}
 .sal{min-height:0}
 .hor-m li{padding:6px 0}
+.bq-f{height:400px}
+@media (max-width:900px){.bq-f{height:320px}}
+@media (max-width:560px){.bq-f{height:260px}}
